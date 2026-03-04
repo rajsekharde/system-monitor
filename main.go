@@ -7,6 +7,27 @@ import (
 	"github.com/shirou/gopsutil/cpu"
 )
 
+type CPUReport struct {
+	CombinedUsage float64
+	PerCoreUsage  []float64
+}
+
+var statsChan = make(chan CPUReport)
+
+func getStats() {
+	for {
+		combined, _ := cpu.Percent(time.Millisecond*500, false)
+		perCore, _ := cpu.Percent(0, true)
+
+		statsChan <- CPUReport{
+			CombinedUsage: combined[0],
+			PerCoreUsage:  perCore,
+		}
+
+		time.Sleep(time.Second * 1)
+	}
+}
+
 func GetCPUStats() {
 	count, _ := cpu.Counts(true)
 	percent, _ := cpu.Percent(time.Second, false)
@@ -19,5 +40,13 @@ func GetCPUStats() {
 }
 
 func main() {
-	GetCPUStats()
+	// GetCPUStats()
+
+	go getStats()
+
+	fmt.Println("Monitoring CPU...")
+	for report := range statsChan {
+		fmt.Printf("\rCombined Usage: %.2f%% | Cores Active: %d   ",
+			report.CombinedUsage, len(report.PerCoreUsage))
+	}
 }
