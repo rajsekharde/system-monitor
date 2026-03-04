@@ -2,26 +2,22 @@ package main
 
 import (
 	"fmt"
-	"log"
-	"net/http"
+	"time"
+
+	"github.com/shirou/gopsutil/cpu"
 )
 
-func RootHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "Server Running")
-	log.Printf("%s\t\t%s\t\t%d\n", r.Method, r.URL.Path, http.StatusOK)
-}
+func GetCPUStats() {
+	count, _ := cpu.Counts(true)
+	percent, _ := cpu.Percent(time.Second, false)
+	percent_all, _ := cpu.Percent(time.Second, true)
 
-func HealthHandler(w http.ResponseWriter, r *http.Request) {
-	fmt.Fprintln(w, "Health OK")
-	log.Printf("%s\t\t%s\t\t%d\n", r.Method, r.URL.Path, http.StatusOK)
+	fmt.Println("CPU stats:")
+	fmt.Printf("Core count: %d\n", count)
+	fmt.Printf("Combined Usage: %f\n", percent[0])
+	fmt.Printf("Per Core Usage: %f\n", percent_all)
 }
 
 func main() {
-	mux := http.NewServeMux()
-
-	mux.HandleFunc("GET /", RootHandler)
-	mux.HandleFunc("POST /health", HealthHandler)
-
-	log.Println("Server running on localhost:8000")
-	http.ListenAndServe(":8000", mux)
+	GetCPUStats()
 }
