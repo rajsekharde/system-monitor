@@ -12,14 +12,14 @@ type CPUReport struct {
 	PerCoreUsage  []float64
 }
 
-var statsChan = make(chan CPUReport)
+var cpuStatsChan = make(chan CPUReport)
 
-func getStats() {
+func getCpuStats() {
 	for {
 		combined, _ := cpu.Percent(time.Millisecond*500, false)
 		perCore, _ := cpu.Percent(0, true)
 
-		statsChan <- CPUReport{
+		cpuStatsChan <- CPUReport{
 			CombinedUsage: combined[0],
 			PerCoreUsage:  perCore,
 		}
@@ -33,10 +33,10 @@ func DisplayCPUStats() {
 	fmt.Printf("CPU Model: %s\n", info[0].ModelName)
 	fmt.Printf("Clock Speed: %.2f MHz\n\n", info[0].Mhz)
 
-	go getStats()
+	go getCpuStats()
 
 	fmt.Println("Monitoring CPU...")
-	for report := range statsChan {
+	for report := range cpuStatsChan {
 		fmt.Printf("\rCombined Usage: %.2f%% | Cores Active: %d   ",
 			report.CombinedUsage, len(report.PerCoreUsage))
 	}
