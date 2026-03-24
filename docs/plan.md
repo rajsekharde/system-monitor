@@ -6,11 +6,28 @@
 - Analytics Dashboard with graphs, charts, tables etc
 
 ## Architecture
-- Go backend app collects system stats, logs and streams an api endpoint using websocket
-- Frontend: A React app starts a websocket connection with backend, fetches real time data and displays dashboard
+- C process parses /proc files and writes structured data to a Unix socket
+- Go process collects data from the socket and streams it to api endpoint using websocket
+- A React app starts a websocket connection with backend, fetches real time data and displays charts, graphs, monitor dashboard
+
+## Project Structure
+```bash
+./
+collector/
+    main.c
+    proc_parser.c
+    proc_parses.h
+    socket_writer.c
+    socket_writer.h
+streamer/
+    main.go
+    socket_reader.go
+    websocket_server.go
+dashboard/
+    react or vanilla-js frontend
+```
 
 ## Tools & Libraries used
-- shirou/gopsutil - System metrics collection
 - gorrila/websocket - Websocket integration
 - hpcloud/tail - Log tailing
 
