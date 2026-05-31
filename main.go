@@ -2,14 +2,24 @@ package main
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/rajsekharde/system-monitor/metrics"
 )
 
 func main() {
-	met := metrics.GetMetrics()
+	t := 10
+	for i := range t {
+		if i > 0 {
+			// clear 7 lines of output
+			fmt.Print("\033[7A")
+		}
 
-	fmt.Printf("Memory:\n   Total:\t%s\n   Free:\t%s\n", met.TotalMemory, met.FreeMemory)
+		met := metrics.GetMetrics()
 
-	fmt.Printf("\nCPU:\n   Total time:\t%d\n   Idle time:\t%d\n", met.TotalCpuTime, met.TotalIdleCpuTime)
+		fmt.Printf("Memory:\n   Total:\t%s\n   Free:\t%s\n", met.TotalMemory, met.FreeMemory)
+		fmt.Printf("\nCPU:\n   Total time:\t%d\n   Idle time:\t%d\n", met.TotalCpuTime, met.TotalIdleCpuTime)
+
+		time.Sleep(1 * time.Second)
+	}
 }
