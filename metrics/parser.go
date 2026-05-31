@@ -11,7 +11,11 @@ type Metrics struct {
 	FreeMemory string
 }
 
-func ParseMemory(met *Metrics) {
+func (met *Metrics) GetMetrics() {
+	parseMemory(met)
+}
+
+func parseMemory(met *Metrics) {
 	data, err := os.ReadFile("/proc/meminfo")
 	if err != nil {
 		panic(err)
