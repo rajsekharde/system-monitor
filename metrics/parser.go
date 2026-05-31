@@ -7,11 +7,19 @@ import (
 	"strings"
 )
 
+type MemStats struct {
+	Total string
+	Free string
+}
+
+type CPUStats struct {
+	TotalTime int
+	TotalIdle int
+}
+
 type Metrics struct {
-	TotalMemory string
-	FreeMemory string
-	TotalCpuTime int
-	TotalIdleCpuTime int
+	Memory MemStats
+	CPU CPUStats
 }
 
 func GetMetrics() (Metrics) {
@@ -36,12 +44,12 @@ func parseMemoryMetrics(m *Metrics) error {
 		fields := strings.Fields(line)
 
 		if len(fields) >= 2 && fields[0] == "MemTotal:" {
-			m.TotalMemory = fields[1] + " " + fields[2]
+			m.Memory.Total = fields[1] + " " + fields[2]
 			foundTotal = true
 		}
 
 		if len(fields) >= 2 && fields[0] == "MemFree:" {
-			m.FreeMemory = fields[1] + " " + fields[2]
+			m.Memory.Free = fields[1] + " " + fields[2]
 			foundFree = true
 		}
 
@@ -80,8 +88,8 @@ func parseCpuMetrics(m *Metrics) error {
 			totalIdle := idle + iowait
 			totalTime := totalWork + totalIdle
 
-			m.TotalCpuTime = totalTime
-			m.TotalIdleCpuTime = totalIdle
+			m.CPU.TotalTime = totalTime
+			m.CPU.TotalIdle = totalIdle
 
 			foundAggregate = true
 		}
