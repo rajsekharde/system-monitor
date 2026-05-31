@@ -1,11 +1,15 @@
 package main
 
-import "github.com/rajsekharde/system-monitor/stats"
+import (
+	"fmt"
 
-// "fmt"
+	"github.com/rajsekharde/system-monitor/metrics"
+)
 
 // "github.com/rajsekharde/system-monitor/stats"
 
 func main() {
-	stats.DisplayStats()
+	met := metrics.Metrics{}
+	metrics.ParseMemory(&met)
+	fmt.Printf("Total memory = %s\nFree memory = %s\n", met.TotalMemory, met.FreeMemory)
 }
