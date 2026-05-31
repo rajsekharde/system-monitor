@@ -10,11 +10,11 @@
 
 ```bash
 cat /proc/meminfo
-MemTotal:       15093396 kB
-MemFree:         5476908 kB
-MemAvailable:   10074088 kB
-Buffers:          226096 kB
-Cached:          3528464 kB
+MemTotal:       15093396 kB # Total usable physical RAM
+MemFree:         5476908 kB # Total idle RAM
+MemAvailable:   10074088 kB # Total mem available for new applications (primary stat)
+Buffers:          226096 kB # Temporary storage for raw disk blocks
+Cached:          3528464 kB # Storage for recently used files
 ```
 
 ## CPU

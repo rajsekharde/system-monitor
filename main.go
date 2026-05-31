@@ -18,11 +18,13 @@ func main() {
 
 		m := metrics.GetMetrics()
 
+		mU := m.Memory.Unit
+
 		dT := m.CPU.TotalTime - mPrev.CPU.TotalTime
 		dI := m.CPU.TotalIdle - mPrev.CPU.TotalIdle
 		cpuPerc := (1 - float64(dI)/float64(dT)) * 100
 
-		fmt.Printf("Memory:\n   Total:\t%s\n   Free:\t%s\n", m.Memory.Total, m.Memory.Free)
+		fmt.Printf("Memory:\n   Total:\t%.2f %s\n   Available:\t%.2f %s\n", m.Memory.Total, mU, m.Memory.Available, mU)
 		fmt.Printf("\nCPU:\n   Total time:\t%d\n   Idle time:\t%d\n", m.CPU.TotalTime, m.CPU.TotalIdle)
 		fmt.Printf("   Usage:\t%.2f %%\n", cpuPerc)
 

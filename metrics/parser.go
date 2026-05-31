@@ -8,8 +8,9 @@ import (
 )
 
 type MemStats struct {
-	Total string
-	Free string
+	Total float64
+	Available float64
+	Unit string
 }
 
 type CPUStats struct {
@@ -29,6 +30,30 @@ func GetMetrics() (Metrics) {
 	return m
 }
 
+func convertUnit(kb int) (n float64, u string) {
+	p := 0
+	n = float64(kb)
+	for n > 1024 {
+		n /= 1024
+		p++
+	}
+
+	switch(p) {
+	case 0:
+		u = "KB"
+	case 1:
+		u = "MB"
+	case 2:
+		u = "GB"
+	case 3:
+		u = "TB"
+	default:
+		u = "U"
+	}
+
+	return n, u
+}
+
 func parseMemoryMetrics(m *Metrics) error {
 	data, err := os.ReadFile("/proc/meminfo")
 	if err != nil {
@@ -37,23 +62,29 @@ func parseMemoryMetrics(m *Metrics) error {
 
 	scanner := bufio.NewScanner(strings.NewReader(string(data)))
 
-	foundTotal, foundFree := false, false
+	foundTotal, foundAvl := false, false
 
 	for scanner.Scan() {
 		line := scanner.Text()
 		fields := strings.Fields(line)
 
 		if len(fields) >= 2 && fields[0] == "MemTotal:" {
-			m.Memory.Total = fields[1] + " " + fields[2]
+			mTB, _ := strconv.Atoi(fields[1])
+			mT, u := convertUnit(mTB)
+			m.Memory.Total = mT
+			m.Memory.Unit = u
 			foundTotal = true
 		}
 
-		if len(fields) >= 2 && fields[0] == "MemFree:" {
-			m.Memory.Free = fields[1] + " " + fields[2]
-			foundFree = true
+		if len(fields) >= 2 && fields[0] == "MemAvailable:" {
+			mAB, _ := strconv.Atoi(fields[1])
+			mA, u := convertUnit(mAB)
+			m.Memory.Available = mA
+			m.Memory.Unit = u
+			foundAvl = true
 		}
 
-		if foundTotal && foundFree {
+		if foundTotal && foundAvl {
 			break
 		}
 	}
