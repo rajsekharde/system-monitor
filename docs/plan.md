@@ -6,23 +6,18 @@
 - Analytics Dashboard with graphs, charts, tables etc
 
 ## Architecture
-- C process parses /proc files and writes structured data to a Unix socket
-- Go process collects data from the socket and streams it to api endpoint using websocket
+- A goroutine parses /proc files and stores structured metrics data
+- Main Go thread streams the data to an api endpoint using websocket
 - A React app starts a websocket connection with backend, fetches real time data and displays charts, graphs, monitor dashboard
 
 ## Project Structure
 ```bash
 ./
-collector/
-    main.c
-    proc_parser.c
-    proc_parses.h
-    socket_writer.c
-    socket_writer.h
-streamer/
-    main.go
-    socket_reader.go
-    websocket_server.go
+main.go
+metrics/
+    parser.go
+ws/
+    streamer.go
 dashboard/
     react or vanilla-js frontend
 ```
