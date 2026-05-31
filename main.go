@@ -8,18 +8,25 @@ import (
 )
 
 func main() {
+	mPrev := metrics.GetMetrics()
 	t := 10
 	for i := range t {
 		if i > 0 {
-			// clear 7 lines of output
-			fmt.Print("\033[7A")
+			// clear 8 lines of output
+			fmt.Print("\033[8A")
 		}
 
-		met := metrics.GetMetrics()
+		m := metrics.GetMetrics()
 
-		fmt.Printf("Memory:\n   Total:\t%s\n   Free:\t%s\n", met.Memory.Total, met.Memory.Free)
-		fmt.Printf("\nCPU:\n   Total time:\t%d\n   Idle time:\t%d\n", met.CPU.TotalTime, met.CPU.TotalIdle)
+		dT := m.CPU.TotalTime - mPrev.CPU.TotalTime
+		dI := m.CPU.TotalIdle - mPrev.CPU.TotalIdle
+		cpuPerc := (1 - float64(dI)/float64(dT)) * 100
 
+		fmt.Printf("Memory:\n   Total:\t%s\n   Free:\t%s\n", m.Memory.Total, m.Memory.Free)
+		fmt.Printf("\nCPU:\n   Total time:\t%d\n   Idle time:\t%d\n", m.CPU.TotalTime, m.CPU.TotalIdle)
+		fmt.Printf("   Usage:\t%.2f %%\n", cpuPerc)
+
+		mPrev = m
 		time.Sleep(1 * time.Second)
 	}
 }
