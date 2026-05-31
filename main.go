@@ -7,7 +7,9 @@ import (
 )
 
 func main() {
-	met := metrics.Metrics{}
-	met.GetMetrics()
-	fmt.Printf("Total memory = %s\nFree memory = %s\n", met.TotalMemory, met.FreeMemory)
+	met := metrics.GetMetrics()
+
+	fmt.Printf("Memory:\n   Total:\t%s\n   Free:\t%s\n", met.TotalMemory, met.FreeMemory)
+
+	fmt.Printf("\nCPU:\n   Total time:\t%d\n   Idle time:\t%d\n", met.TotalCpuTime, met.TotalIdleCpuTime)
 }
