@@ -12,16 +12,17 @@ type CPUStats struct {
 }
 
 type DiskStats struct {
-	Utilization float64
-	IOPS int
-	Throughput int
+	IOTime int
 	ReadsCompleted int
 	ReadTime int
+	ReadSectors int
 	WritesCompleted int
 	WriteTime int
+	WriteSectors int
 }
 
 type Metrics struct {
 	Memory MemStats
 	CPU CPUStats
+	Disk DiskStats
 }

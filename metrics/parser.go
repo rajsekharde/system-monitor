@@ -115,3 +115,44 @@ func parseCpuMetrics(m *Metrics) error {
 
 	return nil
 }
+
+func parseDiskMetrics(m *Metrics) error {
+	data, err := os.ReadFile("/proc/diskstats")
+	if err != nil {
+		return err
+	}
+
+	scanner := bufio.NewScanner(strings.NewReader(string(data)))
+
+	foundNvme := false
+
+	for scanner.Scan() {
+		line := scanner.Text()
+		fields := strings.Fields(line)
+
+		if(len(fields) > 0 && fields[2] == "nvme0n1") {
+			ioTime, _ := strconv.Atoi(fields[12]) // Total io time. 13 -> 12 due to zero-indexing
+			reads, _ := strconv.Atoi(fields[3]) // total reads
+			writes, _ := strconv.Atoi(fields[7]) // total writes
+			sectorsRead, _ := strconv.Atoi(fields[5]) // total 512-byte sectors read
+			sectorsWritten, _ := strconv.Atoi(fields[9]) // total sectors written
+			readTime, _ := strconv.Atoi(fields[6]) // total time spent reading
+			writeTime, _ := strconv.Atoi(fields[10]) // total time spent writing
+
+			m.Disk.IOTime = ioTime
+			m.Disk.ReadsCompleted = reads
+			m.Disk.WritesCompleted = writes
+			m.Disk.ReadTime = readTime
+			m.Disk.WriteTime = writeTime
+			m.Disk.ReadSectors = sectorsRead
+			m.Disk.WriteSectors = sectorsWritten
+
+			foundNvme = true
+		}
+
+		if foundNvme {
+			break
+		}
+	}
+	return nil
+}
