@@ -142,9 +142,9 @@ Flush Statistics (Cache clearing)
 20. Time spent flushing (ms)
 
 Important statistic:
-Time spent doing I/O (ms) (Field 13) If it increases by 1000ms after an interval of 1000ms, then the utulization was 100%.
+Utilization / Time spent doing I/O (ms) (Field 13) If it increases by 1000ms after an interval of 1000ms, then the utulization was 100%.
 Input/Output operations per second (IOPS): Field 4 + Field 8. Measures the frequency of total reads and writes hitting the disk
-Throughput: Measures how much data per second is moving through the disk interface. Field 6(Sectors read), Field 10(Sectors written). Throughput (bytes/sec) = d_sectors * 512 bytes
+Throughput: Measures how much data per second is moving through the disk interface. Field 6(Sectors read) + Field 10(Sectors written). Throughput (bytes/sec) = d_sectors * 512 bytes
 Average read latency: Avg = (Field 7: Time spent reading)/(Field 1: Reads completed)
 Average write latency: Avg = (Field 11: Time spent writing)/(Field 8: Writes completed)
 ```
