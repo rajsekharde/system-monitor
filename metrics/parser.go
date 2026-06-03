@@ -11,6 +11,7 @@ func GetMetrics() (Metrics) {
 	var m Metrics
 	parseMemoryMetrics(&m)
 	parseCpuMetrics(&m)
+	parseDiskMetrics(&m)
 	return m
 }
 
