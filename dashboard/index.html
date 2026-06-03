@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <h1>Live Metrics Dashboard</h1>
+    <div id="status" class="status connecting">Connecting to stream...</div>
+
+    <div class="grid">
+        <div class="card">
+            <div class="card-title">Metric A</div>
+            <div id="metric-a" class="card-value">--</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Metric B</div>
+            <div id="metric-b" class="card-value">--</div>
+        </div>
+        <div class="card">
+            <div class="card-title">Last Updated</div>
+            <div id="timestamp" class="card-value" style="font-size: 18px; color: #666;">--</div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
